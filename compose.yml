@@ -1,0 +1,19 @@
+networks:
+  srvpdc:
+    external: true
+
+services:
+  automacao-de-infraestrutura:
+    image: python:3.12
+    build:
+      context: .
+    container_name: automacaoinfra
+    working_dir: /automacao-de-infraestrutura
+    volumes:
+      - .:/automacao-de-infraestrutura
+    networks:
+      srvpdc:
+        ipv4_address: 10.2.3.25
+    ports:
+      - "443:443"
+    command: ["/bin/bash","./start.sh"]

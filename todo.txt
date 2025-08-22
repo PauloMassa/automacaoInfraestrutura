@@ -1,0 +1,1 @@
+trocar a biblioteca do faiss ao colocar em prod --> faiss gpu
